@@ -1,0 +1,445 @@
+/* Global Styling */
+
+#divModuleMaker #divTabs_ModuleMaker0,
+#divModuleMaker #divTabs_ModuleMaker2,
+#divModuleMaker #divTabs_ModuleMaker3,
+#divModuleMaker #divTabs_ModuleMaker4,
+#divModuleMaker #divTabs_ModuleMaker5 { display: none; }
+#divModuleMaker #divTabs_ModuleMaker0 { overflow: hidden; }
+
+
+
+
+
+
+
+
+
+
+/* Common in Tabs */
+
+#divModuleMaker input[type=button].new {
+	color: #00802b;
+	background-color: #fafff1;
+	border-color: #00802b;
+}
+#divModuleMaker input[type=button].delete {
+	color: #f00;
+	background-color: #ffadad;
+	border-color: #f00;
+}
+#divModuleMaker #divTabs_ModuleMaker1 .toggleText,
+#divModuleMaker #divTabs_ModuleMaker2 .toggleText,
+#divModuleMaker #divTabs_ModuleMaker3 .toggleText {
+	position: relative;
+	margin-top: -26px;
+	margin-left: 185px;
+	color: #0055e3;
+	border-width: 0;
+	border-radius: 0;
+/*	background-color: rgba(0,0,0,0.6); */
+	background-color: LightGray;
+}
+
+#divModuleMaker #divTabs_ModuleMaker1 .listbox .data,
+#divModuleMaker #divTabs_ModuleMaker2 .listbox .data,
+#divModuleMaker #divTabs_ModuleMaker3 .listbox .data { padding-left: 10px; color: #555 !important; }		/* any listbox with <option>'s depicting saved data */
+
+#divModuleMaker #divTabs_ModuleMaker1 select optgroup,
+#divModuleMaker #divTabs_ModuleMaker2 select optgroup,
+#divModuleMaker #divTabs_ModuleMaker3 select optgroup,
+#divModuleMaker #divTabs_ModuleMaker4 select optgroup { color: #aaa; font-weight: normal; text-align: right; font-variant: small-caps; }
+#divModuleMaker #divTabs_ModuleMaker1 select optgroup option,
+#divModuleMaker #divTabs_ModuleMaker2 select optgroup option,
+#divModuleMaker #divTabs_ModuleMaker3 select optgroup option { padding-left: 10px; text-align: left; font-variant: none; }
+#divModuleMaker #divTabs_ModuleMaker1 select optgroup option:first-child,
+#divModuleMaker #divTabs_ModuleMaker2 select optgroup option:first-child,
+#divModuleMaker #divTabs_ModuleMaker3 select optgroup option:first-child,
+#divModuleMaker #divTabs_ModuleMaker4 select optgroup option:first-child { border-top: 1px solid #aaa; }							/* NOTE: this erroneously causes listboxes to increase in height */
+
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.delete,
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.edit,
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.save,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.delete,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.edit,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.save,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.delete,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.edit,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.save {
+	display: none;
+	position: relative;
+	padding: 5px 0;
+	width: 15px;
+	height: 15px;
+	background-color: grey;
+	border: 1px solid #8eb4f2;
+	vertical-align: top;
+}
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.delete,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.delete,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.delete { margin-top: -26px; margin-left: 130px; border-radius: 0.3em; }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.edit,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.edit,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.edit { margin-top: -27px; margin-left: 333px; border-top-right-radius: 0.3em; border-bottom-right-radius: 0.3em; }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li img.save,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li img.save,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li img.save { margin-top: -26px; margin-left: 333px; border-top-right-radius: 0.3em; border-bottom-right-radius: 0.3em; }
+
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol>li:hover>.combobox,
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol>li:hover>.listbox,
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol>li:hover>.textbox,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol>li:hover>.combobox,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol>li:hover>.listbox,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol>li:hover>.textbox,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol>li:hover>.combobox,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol>li:hover>.listbox,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol>li:hover>.textbox { background-color: rgba(0,0,0,0.1); }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol>li:hover>.toggleText,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol>li:hover>.toggleText,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol>li:hover>.toggleText { background-color: LightGray; }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li .lblSub,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li .lblSub,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li .lblSub { margin-left: 23px; padding-left: 0; }				/* adjusting indentions due to added toogle <img> */
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li .GrandChild { margin-left: 46px; padding-left: 0; }
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li .GreatGrandChild { margin-left: 69px; padding-left: 0; }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li label.lblParent,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li label.lblParent,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li label.lblParent { margin-left: 23px; }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li label.lblParent img,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li label.lblParent img,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li label.lblParent img { margin-left: -23px; margin-right: 8px; width: 15px; height: 15px; }			/* LEFT OFF - rename lblParent>Parent */
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li:hover label,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li:hover label,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li:hover label { border-bottom: 1px solid rgba(0,0,0,0.4); }
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li:hover label.lblSub,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li:hover label.lblSub,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li:hover label.lblSub { color: #555; border-bottom: 1px solid rgba(0,0,0,0.4); }
+
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li .button:hover,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol li .button:hover,
+#divModuleMaker #divTabs_ModuleMaker3 .ulCol li .button:hover { background-color: #4088ff; border: 1px solid rgba(0,0,0,0.7); opacity: 0.8; }
+
+
+
+
+
+
+
+
+
+
+/* Code Tab */
+
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol:nth-child(2) { width: 728px; }
+
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li.objActions,
+#divModuleMaker #divTabs_ModuleMaker1 .ulCol li.objOperations { display: none; }
+
+#divModuleMaker #divTabs_ModuleMaker1 #ulCode_ModuleMaker>li:last-child:hover>.textbox { background-color: transparent; }	/* undo of previous line for the Operations <ul> */
+
+#divModuleMaker #divTabs_ModuleMaker1 #idModules_ModuleMaker option:nth-child(n+3),
+#divModuleMaker #divTabs_ModuleMaker1 #idTabs_ModuleMaker option:nth-child(n+3),
+#divModuleMaker #divTabs_ModuleMaker1 #idGroups_ModuleMaker option:nth-child(n+3),
+#divModuleMaker #divTabs_ModuleMaker1 #idObjects_ModuleMaker option:nth-child(n+3) { padding-left: 10px; color: #555; }
+
+#divModuleMaker #divTabs_ModuleMaker1 #oLanguageDelete_ModuleMaker { margin-top: -27px; margin-left: 333px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+#divModuleMaker #divTabs_ModuleMaker1 #idActions_ModuleMaker #ogEvents_ModuleMaker option { color: #0055e3; }
+#divModuleMaker #divTabs_ModuleMaker1 #idActions_ModuleMaker #ogFunctions_ModuleMaker option { color: #555; }
+
+/* #divModuleMaker #divTabs_ModuleMaker1 #sType_ModuleMaker option:nth-child(3) { padding-left: 10px; } */
+#divModuleMaker #divTabs_ModuleMaker1 #nParent_ModuleMaker option:nth-child(n+2) { padding-left: 10px; color: #555; }
+
+#divModuleMaker #divTabs_ModuleMaker1 #sModules_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker1 #sTabs_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker1 #sGroups_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker1 #sObjects_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker1 #sActions_ModuleMaker { display: none; }
+/*
+#divModuleMaker #divTabs_ModuleMaker1 ul li:nth-child(25) span,
+#divModuleMaker #divTabs_ModuleMaker1 ul li:nth-child(39) span { margin-left: 23px; }
+#divModuleMaker #divTabs_ModuleMaker1 #idParameters_ModuleMaker { height: 328px; }
+*/
+#divModuleMaker #divTabs_ModuleMaker1 #idParameters_ModuleMaker { height: 117px; }
+
+/* #divModuleMaker #divTabs_ModuleMaker1 #idModules2_ModuleMaker #ogPredefined_ModuleMaker option { color: #0055e3; } */
+#divModuleMaker #divTabs_ModuleMaker1 #idModules2_ModuleMaker #ogModules_ModuleMaker option { color: #555; }
+/* #divModuleMaker #divTabs_ModuleMaker1 #idOperations_ModuleMaker { height: 448px; } */
+#divModuleMaker #divTabs_ModuleMaker1 #idOperations_ModuleMaker { height: 207px; }
+#divModuleMaker2 #divTabs_ModuleMaker1 #idOperations_ModuleMaker option:nth-child(odd) { background-color: rgba(0,0,0,0.2); }
+
+#divModuleMaker #divTabs_ModuleMaker1 #sAPI_ModuleMaker { width: 720px; }
+/* #divModuleMaker #divTabs_ModuleMaker1 #sHeader_ModuleMaker { width: 720px; height: 587px; white-space: pre; } */
+#divModuleMaker #divTabs_ModuleMaker1 #sHeader_ModuleMaker { width: 720px; height: 107px; white-space: pre; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker {
+/*
+	padding: 4px 3px;
+	width: 720px;
+	height: 618px;
+*/
+width: 726px;
+/* height: 626px; */
+height: 475px;
+	border: 1px solid #808080;
+	border-top-left-radius: 0.3em;
+	border-top-right-radius: 0.3em;
+
+	white-space: nowrap;
+	overflow: auto;
+}
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker>li {
+	display: table;
+/*
+	margin: 0 0 20px;
+	padding: 0 0 10px;
+*/
+margin: 10px 0 10px;
+padding: 0 0 10px;
+	height: auto;
+	min-width: 100%;
+	text-align: left;
+/* DBEUG: border: 1px solid blue; */
+}
+/* #divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker>li:nth-child(odd) { background-color: rgba(0,0,0,0.2); } */
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker>li { border-bottom: 1px solid rgba(0,0,0,0.2); }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker>li:last-child { border-bottom-width: 0; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li .Code { margin: 0 8px 4px; width: calc(100% - 24px); }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li .button { float: right; margin-right: 8px; }
+/* the below is for API listings with parameters */
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li { display: inline-block; vertical-align: top; }			/* debug:  border: 1px solid red; */
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li:first-child { margin-left: 5px; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li:nth-child(n+1):nth-child(even) { padding-left: 10px; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li:nth-child(n+1):nth-child(odd) { padding-left: 3px; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li:last-child { margin-right: 10px; padding-left: 10px !important; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .listbox:hover { background-color: rgba(0,0,0,0.1); }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .listbox {
+	padding: 0;
+	border-width: 0;
+	border-bottom: 1px solid rgba(0,0,0,0.2);
+	border-radius: 0;
+	box-shadow: none;
+}
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .listbox .ogDefault { color: black; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .listbox .ogExplicit { color: #0055e3; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .listbox .ogObject { color: #555; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .textbox { display: none; padding-top: 0; padding-bottom: 0; }
+#divModuleMaker #divTabs_ModuleMaker1 #ulOperations_ModuleMaker li ul li .toggleText {
+	margin-top: -21px;
+	margin-left: 37px;
+	padding-top: 2px;
+	padding-bottom: 1px;
+	border-bottom: 1px solid transparent;
+}
+
+#divModuleMaker #divTabs_ModuleMaker1 #divFileDrop_ModuleMaker {
+	display: none;
+	width: 350px;
+	height: 417px;
+	vertical-align: top;
+	background: transparent url('../imgs/_Filedrop.jpg') repeat-x;		/* the pwd is 'home/USER/look' */
+}
+
+
+
+
+
+
+
+
+
+
+/* Interface Tab */
+
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol .objOrder,
+#divModuleMaker #divTabs_ModuleMaker2 .ulCol .objLayout { display: none; }
+/*
+#divModuleMaker #divTabs_ModuleMaker2 ul li:nth-child(5) span,
+#divModuleMaker #divTabs_ModuleMaker2 ul li:nth-child(22) span,
+#divModuleMaker #divTabs_ModuleMaker2 ul li:nth-child(40) span { margin-left: 23px; }
+*/
+
+#divModuleMaker #divTabs_ModuleMaker2 #idModules3_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker2 #idTabs3_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker2 #idGroups3_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker2 #idObjects3_ModuleMaker option:nth-child(n+2) { padding-left: 10px; color: #555; }	/* color: #0055e3; */
+#divModuleMaker #divTabs_ModuleMaker2 #idStyles3_ModuleMaker optgroup option { color: #0055e3; }
+/* #divModuleMaker #divTabs_ModuleMaker2 #idStyles3_ModuleMaker optgroup:last-child option { color: #555 !important; } */
+#divModuleMaker #divTabs_ModuleMaker2 #idStyles3_ModuleMaker optgroup option.lblSub { padding-left: 20px; }
+#divModuleMaker #divTabs_ModuleMaker2 #idModules4_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker2 #idTabs4_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker2 #idGroups4_ModuleMaker option:nth-child(n+2) { padding-left: 10px; color: #555; }
+
+/*
+#divModuleMaker #divTabs_ModuleMaker2 #idLayout_ModuleMaker { height: 417px; }
+#divModuleMaker #divTabs_ModuleMaker2 #idOrder_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker2 #idCSS_ModuleMaker { height: 207px; }
+*/
+/* #divModuleMaker #divTabs_ModuleMaker2 #nOrder_ModuleMaker { height: 417px; } */
+/* #divModuleMaker #divTabs_ModuleMaker2 #nOrder_ModuleMaker { height: 447px; } */
+#divModuleMaker #divTabs_ModuleMaker2 #nOrder_ModuleMaker { height: 477px; }
+/* #divModuleMaker #divTabs_ModuleMaker2 #idStyling_ModuleMaker { height: 360px; } */
+#divModuleMaker #divTabs_ModuleMaker2 #idStyling_ModuleMaker { height: 417px; }
+#divModuleMaker #divTabs_ModuleMaker2 #idLayout_ModuleMaker { height: 417px; }
+#divModuleMaker #divTabs_ModuleMaker2 #ulPreview_ModuleMaker {
+/*
+	padding: 4px 3px;
+	width: 720px;
+	height: 618px;
+	border: 1px solid #808080;
+*/
+width: 728px;
+height: 631px;
+	overflow: auto;
+}
+#divModuleMaker #divTabs_ModuleMaker2 #ulPreview_ModuleMaker li {
+float: left;
+margin: 0;
+padding: 0;
+	width: 350px;
+	height: auto;
+/*
+	display: inline-block;
+	margin: 0 0 20px;
+	padding: 0 0 10px;
+	min-width: 50%;
+border: 1px solid blue;
+*/
+}
+/* #divModuleMaker #divTabs_ModuleMaker2 #ulPreview_ModuleMaker li:first-child { width: 100%; } */
+/* #divModuleMaker #divTabs_ModuleMaker2 #ulPreview_ModuleMaker li:nth-child(3) { margin-left: 20px; } */
+#divModuleMaker #divTabs_ModuleMaker2 #oPreview_ModuleMaker {
+	width: calc(100% - 2px);
+	height: 626px;
+	border: 1px solid #808080;
+	overflow: auto;
+}
+#divModuleMaker #divTabs_ModuleMaker2 #sPreview_ModuleMaker {
+	margin-left: 20px;
+	width: calc(100% - 2px);
+	height: 626px;
+	border: 1px solid #808080;
+	text-align: left;
+	white-space: pre;
+	overflow: auto;
+}
+
+
+
+
+
+
+
+
+
+
+/* Themes Tab */
+
+#divModuleMaker #divTabs_ModuleMaker3 #sThemes_ModuleMaker,
+#divModuleMaker #divTabs_ModuleMaker3 #sStyles_ModuleMaker { display: none; }
+
+#divModuleMaker #divTabs_ModuleMaker3 #idThemes_ModuleMaker option:nth-child(n+3),
+#divModuleMaker #divTabs_ModuleMaker3 #idModules5_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker3 #idTabs5_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker3 #idGroups5_ModuleMaker option:nth-child(n+2),
+#divModuleMaker #divTabs_ModuleMaker3 #idObjects5_ModuleMaker option:nth-child(n+2) { padding-left: 10px; color: #555; }	/* color: #0055e3; */
+
+/* #divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker { height: 567px; } */
+#divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker { height: 447px; }
+#divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker optgroup option { color: #0055e3; }
+#divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker optgroup option:hover { text-decoration: underline; }
+/* #divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker #ogCustom_ModuleMaker option { color: #555 !important; } */
+#divModuleMaker #divTabs_ModuleMaker3 #idStyles_ModuleMaker optgroup option.lblSub { padding-left: 20px; }
+
+#divModuleMaker #divTabs_ModuleMaker3 #ulCSS_ModuleMaker {
+/*
+	padding: 4px 3px;
+	width: 720px;
+	height: 618px;
+	border: 1px solid #808080;
+*/
+width: 728px;
+height: 631px;
+	overflow: auto;
+}
+#divModuleMaker #divTabs_ModuleMaker3 #ulCSS_ModuleMaker li {
+float: left;
+margin: 0;
+padding: 0;
+width: 100%;
+	height: auto;
+/*
+	display: inline-block;
+	margin: 0 0 20px;
+	padding: 0 0 10px;
+	min-width: 50%;
+border: 1px solid blue;
+*/
+}
+#divModuleMaker #divTabs_ModuleMaker3 #sCSS_ModuleMaker { width: calc(100% - 8px); height: 618px; }
+
+
+
+
+
+
+
+
+
+
+/* Restore Tab */
+
+#divModuleMaker #divTabs_ModuleMaker4 .ulCol { width: 570px; }
+#divModuleMaker #divTabs_ModuleMaker4 #oRestoreList_ModuleMaker { width: 420px; height: 618px; }
+#divModuleMaker #divTabs_ModuleMaker4 select optgroup option { color: #0055e3; text-align: left; font-variant: none; }
+
+
+
+
+
+
+
+
+
+
+/* Popup */
+
+.Popup_ModuleMaker {
+	margin-top: -110px !important;
+	height: 220px !important;
+}
+
+#divPopup #sLogic_ModuleMaker { width: 75px; }
+
+#divPopup ul.ModuleMaker { display: block; width: 100%; }
+#divPopup ul.ModuleMaker li { float: left; display: inline-block; }
+#divPopup ul.ModuleMaker li:first-child { padding-left: 2px; width: calc(100% - 221px); text-align: left; }
+#divPopup ul.ModuleMaker li:nth-child(2) { width: 85px; text-align: right; }
+#divPopup ul.ModuleMaker li:nth-child(3),
+#divPopup ul.ModuleMaker li:nth-child(4),
+#divPopup ul.ModuleMaker li:last-child {
+	margin-top: 3px;
+	margin-left: 2px;
+	width: 40px;
+	text-align: center;
+	border: 1px solid rgba(0,0,0,0.4);
+}
+#divPopup ul.ModuleMaker li:nth-child(3):hover,
+#divPopup ul.ModuleMaker li:nth-child(4):hover,
+#divPopup ul.ModuleMaker li:last-child:hover { background-color: rgba(0,0,0,0.2); }
+
+
+#divPopup ul.ModuleMaker:last-child li { width: 33%; }
+
+#divPopup table.ModuleMaker { width: 100%; }
+#divPopup table.ModuleMaker td {
+	margin: 1px;
+	width: 10%;
+	text-align: center;
+	border: 1px solid rgba(0,0,0,0.4);
+}
+#divPopup table.ModuleMaker td:hover { background-color: rgba(0,0,0,0.2); }
+
+#divPopup table.ModuleMaker td.data,
+#divPopup ul.ModuleMaker li.data { color: #fff; background-color: rgba(0,0,0,0.4); }
+
+

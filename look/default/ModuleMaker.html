@@ -1,0 +1,696 @@
+	<h1 id='h1Title_ModuleMaker'>Module Maker</h1>
+
+	<ul id='ulButtons_ModuleMaker' class='buttons fright'>
+	</ul>
+
+	<ul id='ulTabs_ModuleMaker' class='tabs'>
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker','https://wiki.cliquesoft.org/index.php?title=webBooks-Module_Maker','ulButtons_ModuleMaker');" title='Help'>?
+		<li class='liTab liSel' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker');">Code
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker','Publish',&quot;ModuleMaker('PublishModule',null,this);&quot;);">Interface
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker');">Themes
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker');">Restore
+<!--
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker');">Data			<! -- see note in this section below - ->
+		<li class='liTab' onClick="Module('navigate',null,this,'divTabs_ModuleMaker',null,'ulButtons_ModuleMaker');">History			<! -- see note in this section below - ->
+-->
+	</ul>
+
+
+	<div id='divTabs_ModuleMaker0' class='Body'>
+		<iframe src="about:blank" onLoad="document.body.style.cursor='default';"></iframe>
+	</div>
+
+
+<!-- LEFT OFF - update the below to be: <div id='oTabs1_ModuleMaker' class='Tab'>; we need to update the naming conventions above in the <ulTabs> list -->
+	<div id='divTabs_ModuleMaker1' class='Body'>
+<!-- LEFT OFF - update the below to be: <form id='oCode_ModuleMaker' class='Group' action=''> -->
+		<form id='formCode_ModuleMaker' action=''>
+<!-- LEFT OFF - update the below to be: <ul> -->
+		<ul class='ulCol'>
+<!--			<li><label>Modules &amp; Libraries</label><select id="idModules_ModuleMaker" size="1" class="listbox OFListbox" onClick="if(document.getElementById('sModules_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idModules_ModuleMaker','sModules_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadTabs',null,'idTabs_ModuleMaker'); ModuleMaker('LoadActions');&quot;,this,'sModules_ModuleMaker','modules');"> -->
+			<li><label>Modules &amp; Libraries</label><select id="idModules_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadTabs',null,'idTabs_ModuleMaker');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+<!--			    </select><input type="textbox" id="sModules_ModuleMaker" maxlength="24" placeholder="Module Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z0-9_ ','Module Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveModule',&quot;ModuleMaker('AdjustForm',null,'idModules_ModuleMaker','sModules_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableModule',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveModule',&quot;ModuleMaker('AdjustForm',null,'idModules_ModuleMaker','sModules_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sModules_ModuleMaker','edit');" /> -->
+			    </select><input type="textbox" id="sModules_ModuleMaker" maxlength="24" placeholder="Module Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveModule','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableModule',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveModule','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sModules_ModuleMaker','edit','idModules_ModuleMaker');" />
+<!--			<li class='objObjects'><label>Tabs</label><select id="idTabs_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(document.getElementById('sTabs_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idTabs_ModuleMaker','sTabs_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadGroups',null,'idGroups_ModuleMaker');&quot;,this,'sTabs_ModuleMaker','tabs');"> -->
+			<li class='objObjects'><label>Tabs</label><select id="idTabs_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadGroups',null,'idGroups_ModuleMaker');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+<!--				<optgroup label="-Preconfigured-">			<!- - PRECONFIGURED OPTIONS - ->  THIS GOES ON THE 'DESIGN' TAB
+					<option value="?">?</option>
+					<option value="g">General</option>
+					<option value="n">Notes</option>
+					<option value="s">Specs</option>
+					<option value="d">Data</option>
+					<option value="h">History</option>
+				</optgroup>
+-->
+<!--			    </select><input type="textbox" id="sTabs_ModuleMaker" maxlength="24" placeholder="Tab Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z','Tab Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveTab',&quot;ModuleMaker('AdjustForm',null,'idTabs_ModuleMaker','sTabs_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableTab',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveTab',&quot;ModuleMaker('AdjustForm',null,'idTabs_ModuleMaker','sTabs_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sTabs_ModuleMaker','edit');" /> -->
+			    </select><input type="textbox" id="sTabs_ModuleMaker" maxlength="24" placeholder="Tab Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveTab','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableTab',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveTab','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sTabs_ModuleMaker','edit','idTabs_ModuleMaker');" />
+<!--			<li class='objObjects'><label>Groups</label><select id="idGroups_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(document.getElementById('sGroups_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idGroups_ModuleMaker','sGroups_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadObjects',null,'idObjects_ModuleMaker');&quot;,this,'sGroups_ModuleMaker','groups');"> -->
+			<li class='objObjects'><label>Groups</label><select id="idGroups_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadObjects',null,'idObjects_ModuleMaker');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+<!--				<optgroup label="-Preconfigured-">			<!- - PRECONFIGURED OPTIONS - ->  THIS GOES ON THE 'DESIGN' TAB
+					<option value="">Associated</option>
+					<option value="">Contacts</option>
+				</optgroup>
+-->
+<!-- LEFT OFF - set the default value of 'sGroups' to the name of the selected Tab -->
+<!--			    </select><input type="textbox" id="sGroups_ModuleMaker" maxlength="24" placeholder="Group Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z','Group Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveGroup',&quot;ModuleMaker('AdjustForm',null,'idGroups_ModuleMaker','sGroups_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableGroup',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveGroup',&quot;ModuleMaker('AdjustForm',null,'idGroups_ModuleMaker','sGroups_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sGroups_ModuleMaker','edit');" /> -->
+			    </select><input type="textbox" id="sGroups_ModuleMaker" maxlength="24" placeholder="Group Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveGroup','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableGroup',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveGroup','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sGroups_ModuleMaker','edit','idGroups_ModuleMaker');" />
+<!--			<li onClick="ModuleMaker('ToggleCategory',null,'objects');"><label class='lblParent'><img id='imgObjectsToggle' src='home/${UN}/imgs/minus.png' />Fields</label><select id="idObjects_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true; if(document.getElementById('sObjects_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idObjects_ModuleMaker','sObjects_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadObject'); ModuleMaker('LoadActions');&quot;,this,'sObjects_ModuleMaker','objects');"> -->
+			<li onClick="ModuleMaker('ToggleCategory',null,'objects');"><label class='lblParent'><img id='imgObjectsToggle' src='home/${UN}/imgs/minus.png' />Fields</label><select id="idObjects_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true;" onChange="ModuleMaker('LoadObject','',this,'');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+<!--			    </select><input type="textbox" id="sObjects_ModuleMaker" maxlength="32" placeholder="Field Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z0-9_\-','Object Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveObject',&quot;ModuleMaker('AdjustForm',null,'idObjects_ModuleMaker','sObjects_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableObject',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveObject',&quot;ModuleMaker('AdjustForm',null,'idObjects_ModuleMaker','sObjects_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sObjects_ModuleMaker','edit');" /> -->
+			    </select><input type="textbox" id="sObjects_ModuleMaker" maxlength="32" placeholder="Field Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveObject','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableObject',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveObject','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sObjects_ModuleMaker','edit','idObjects_ModuleMaker');" />
+			<li class='objObjects'><label class='lblSub'>Visibility</label><select id="sVisibility_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled title="Specifies which UI this field appears in">
+				<option value="a">All</option>
+				<option value="n">None</option>
+				<option value="b">Backend Only</option>		<!-- notes on customer -->
+				<option value="f">Frontend Only</option>	<!-- account security questions and answers -->
+			    </select>
+<!-- LEFT OFF - put in a 'sub-type' (e.g. Epoch > date,time,both; number > integer,float; boolean > yes/no,1/0,ok/cancel; object > *NOTHING*; string > *NOTHING*) -->
+			<li class='objObjects'><label class='lblSub'>Mandatory</label><select id="bMandatory_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled title="Ensures that this field will have a value before saving">
+				<option value="0">False</option>
+				<option value="1">True</option>
+			    </select>
+			<li class='objObjects'><label class='lblSub'>Type, Encrypted</label><select id="sType_ModuleMaker" size="1" class="listbox OHListbox disabled" disabled title="Defines the type of data stored in this field" onChange="ModuleMaker('EncryptObject');">
+<!--
+				<option value="b">boolean</option>		<!- - checkbox|yes/no or true/false listbox - ->
+				<option value="l">list</option>			<!- - listbox or combobox (using the appropriate class to differentiate) - ->
+				<option value="o">option</option>		<!- - 'Parent' value = first <radio>/<checkbox> with 'children' being additional selectable values; otherwise = <option> - ->
+				<option value="s">string</option>		<!- - textbox or button or img - ->
+-->
+				<option value="b" title="As a binary value: true/false, yes/no">Boolean</option>
+				<option value="e" title="As a date and/or time">Epoch</option>
+				<option value="n" title="As any number - whole or decimal">Number</option>
+<!-- DEV NOTE: objects are NOT columns in the database -->
+				<option value="o" title="As a non-saved object in the database - buttons, images, videos, etc">Object</option>		<!-- for <button>'s, <img>'s, video's; non-database fields for "things"			DEPRECATED: or <select>/<radio>/<checkbox> (parent object) -->
+<!-- DEV NOTE: these are VARCHARS -->
+				<option value="s" title="As a short string of text - characters, word, sentence">String</option>
+<!-- DEV NOTE: these are TEXT -->
+				<option value="t" title="As a lengthy bit of text - descriptions, paragraphs, etc">Text</option>
+			    </select><select id="bEncrypted_ModuleMaker" size="1" class="listbox OHListbox space disabled" disabled title="Indicates this field is encrypted in the database">
+				<option value="0">No</option>
+				<option value="1">Yes</option>
+			    </select>
+<!-- the index of one of these records for the parent object (e.g. a combobox linking against its associated <option> records) -->
+			<li class='objObjects'><label class='lblSub'>Parent</label><select id="nParent_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled title="Specifies another field in this group as a parent to this field (e.g. listbox option)">
+				<option value="0">None</option>
+<!-- DEV NOTE: this is filled with all the Objects too, while removing any that have this value set (since they can't be a parent, no need to have in the list) -->
+			    </select>
+<!--			<li><label class='lblSub'>Name</label><input type="textbox" id="sName_ModuleMaker" maxlength="32" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'a-zA-Z0-9_\-','Name');" /> -->							<!-- HTML id='' -->
+<!--			<li class='objObjects'><label class='lblSub'>Value</label><input type="textbox" id="sValue_ModuleMaker" maxlength="48" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'!=<>;','Value');" /> -->					<!-- HTML value='' -->
+			<li class='objObjects'><label class='lblSub'>Value</label><input type="textbox" id="sValue_ModuleMaker" maxlength="48" class="textbox OFTextbox disabled" disabled title="Used to set default, database, and location values; see Help for details" />						<!-- HTML value='' -->
+<!-- VER2 - add another maxlength for the database (for things that are encrypted, as an example) with the one below being for the html side -->
+<!--			<li class='objObjects'><label class='lblSub'>Max Length</label><input type="textbox" id="nMaxLength_ModuleMaker" maxlength="5" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'0-9','Max Length');" /> -->			<!-- HTML maxlength='' -->
+			<li class='objObjects'><label class='lblSub'>Max Length</label><input type="textbox" id="nMaxLength_ModuleMaker" maxlength="5" class="textbox OFTextbox disabled" disabled title="Defines the max length of characters allowed (for password/textboxes)" />	<!-- HTML maxlength='' -->
+			<li class='objObjects'><label class='lblSub'>Validate String</label><input type="textbox" id="sValidate_ModuleMaker" maxlength="32" class="textbox OFTextbox disabled" disabled title="Specifies the (dis)allowed characters for this field (for password/textboxes)" onClick="ModuleMaker('DefineValidate');" />	<!-- JS validate() call -->
+			<li class='objObjects'><label class='lblSub'>Shown in Listings</label><select id="sListing_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled title="If this field should be shown in selection or search result listings">
+				<option value="n">No</option>
+				<option value="y">Yes</option>
+				<option value=",">Yes, comma separated</option>
+				<option value="[">Yes, enclosed in brackets</option>
+<!-- DEV NOTE: this is filled with all the Objects too, while removing any that have this value set (since they can't be a parent, no need to have in the list) -->
+			    </select>
+<!-- REMOVED 2025/04/30
+			<li class='objObjects'><label class='lblSub'>Classes</label><input type="textbox" id="sClass_ModuleMaker" maxlength="64" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'a-zA-Z0-9 _\-','Classes');" />				<!-- HTML class='' -->
+<!-- DEV NOTE: for 'searchable' objects, the tag is the callback value to the search js call -->
+<!--			<li class='objObjects'><label class='lblSub'>Tag</label><input type="textbox" id="sTag_ModuleMaker" maxlength="64" placeholder='selected, multiple, ...' class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'a-zA-Z \(\)\'\.,_\-','Tag');" /> -->				<!-- HTML tags: "select" = "<option select>"; "multiple" = "<select multiple>" -->
+			<li class='objObjects'><label class='lblSub'>Tag</label><input type="textbox" id="sTag_ModuleMaker" maxlength="64" placeholder='selected, multiple, ...' class="textbox OFTextbox disabled" disabled title="A multi-purpose optional value that modifies functionality; see Help for details" />	<!-- HTML tags: "select" = "<option select>"; "multiple" = "<select multiple>" -->
+<!--			<li><label class='lblSub'>Script</label><input type="textbox" id="sScript_ModuleMaker" maxlength="128" class="textbox OFTextbox disabled" disabled /> -->			<!-- HTML events: onclick="..." onblur="..." ... -->
+			<li class='objObjects'><input type="button" id="objSaveObject_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveObject',null,this);" />
+			<li class='objObjects'><label class='lblSub'>Language</label><select id="sLanguage_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadLanguage',null,'sLanguage_ModuleMaker');" title="Select the language to modify">
+				<option value="">Select...</option>
+				<option value="al">Albanian</option>
+				<option value="ar">Arabic</option>
+				<option value="bn">Bengali</option>
+				<option value="my">Burmese</option>
+				<option value="zh">Chinese</option>
+				<option value="da">Danish</option>
+				<option value="nl">Dutch</option>
+				<option value="en">English</option>
+				<option value="et">Estonian</option>
+				<option value="fi">Finnish</option>
+				<option value="fr">French</option>
+				<option value="de">German</option>
+				<option value="ht">Haitian</option>
+				<option value="hi">Hindi</option>
+				<option value="hu">Hungarian</option>
+				<option value="id">Indonesian</option>
+				<option value="ja">Japanese</option>
+				<option value="jv">Javanese</option>
+				<option value="ko">Korean</option>
+				<option value="no">Norwegian</option>
+				<option value="pt">Portuguese</option>
+				<option value="pa">Punjabi</option>
+				<option value="ru">Russian</option>
+				<option value="sm">Samoan</option>
+				<option value="es">Spanish</option>
+				<option value="sv">Swedish</option>
+				<option value="th">Thai</option>
+				<option value="tr">Turkish</option>
+				<option value="uk">Ukrainian</option>
+				<option value="vi">Vietnamese</option>
+			    </select><img id='oLanguageDelete_ModuleMaker' class='delete' title="Delete" src='home/${UN}/imgs/delete.png' onClick="ModuleMaker('DisableLanguage',null,this);" />
+<!--			<li class='objObjects'><label class='lblSub'>Placeholder</label><input type="textbox" id="sPlaceholder_ModuleMaker" maxlength="32" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'!=<>;','Placeholder');" />
+			<li class='objObjects'><label class='lblSub'>Label</label><input type="textbox" id="sLabel_ModuleMaker" maxlength="48" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'!=<>;','Label');" />
+			<li class='objObjects'><label class='lblSub'>Tooltip</label><input type="textbox" id="sTooltip_ModuleMaker" maxlength="128" class="textbox OFTextbox disabled" disabled onBlur="Security('Validate',this,'!=<>;','Label');" /> -->
+			<li class='objObjects'><label class='lblSub'>Placeholder</label><input type="textbox" id="sPlaceholder_ModuleMaker" maxlength="32" class="textbox OFTextbox disabled" title="Background field text to indicate its function or syntax" disabled />		<!-- HTML placeholder='' -->
+			<li class='objObjects'><label class='lblSub'>Label</label><input type="textbox" id="sLabel_ModuleMaker" maxlength="24" class="textbox OFTextbox disabled" title="Concise wording to label the field" disabled />						<!-- HTML <label> value -->
+			<li class='objObjects'><label class='lblSub'>Tooltip</label><input type="textbox" id="sTooltip_ModuleMaker" maxlength="128" class="textbox OFTextbox disabled" title="A meaningful short explaination of the field - what you are reading now" disabled />	<!-- HTML tooltip='' -->
+			<li class='objObjects'><label class='lblSub'>Validate</label><input type="textbox" id="sDescription_ModuleMaker" maxlength="24" class="textbox OFTextbox disabled" title="A very short description used when validation fails with the field" disabled />	<!-- HTML data-validate='' -->
+			<li class='objObjects'><input type='hidden' id='idLanguage_ModuleMaker' value='+' /><input type="button" id="objSaveLanguage_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveLanguage',null,this);" />
+
+<!--			<li onClick="$('.objOperations').hide('slow'); $('.objObjects').hide('slow'); $('.objActions').show('slow');"><label class='lblParent'><img src='home/${UN}/imgs/plus.png' />Actions</label>&nbsp;<select id="idActions_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadAction');"> -->
+<!--			<li onClick="ModuleMaker('ToggleCategory',null,'actions');"><label class='lblParent'><img id='imgActionsToggle' src='home/${UN}/imgs/plus.png' />Actions</label>&nbsp;<select id="idActions_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true; if(document.getElementById('sActions_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idActions_ModuleMaker','sActions_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadAction',null,'idActions_ModuleMaker'); ModuleMaker('LoadParameters'); ModuleMaker('LoadOperations');&quot;,this,'sActions_ModuleMaker','actions');"> -->
+			<li onClick="ModuleMaker('ToggleCategory',null,'actions');"><label class='lblParent'><img id='imgActionsToggle' src='home/${UN}/imgs/plus.png' />Actions</label>&nbsp;<select id="idActions_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true;" onChange="ModuleMaker('LoadAction',null,'idActions_ModuleMaker');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+				<optgroup label="Events" id='ogEvents_ModuleMaker'>
+<!--					<option value="onLoad">Load</option>
+					<option value="onUnload">Unload</option>
+					<option value="onFocus">Focus</option>
+					<option value="onBlur">Lost Focus</option>
+					<option value="onMouseOver">Cursor Over Object</option>
+					<option value="onMouseOut">Cursor Outside Object</option>
+					<option value="onChange">Change Selection</option>
+					<option value="onKeyPress">Key Press</option>
+					<option value="onKeyDown">Key Pressed</option>
+					<option value="onKeyUp">Key Released</option>
+					<option value="onClick">Mouse Click</option>
+					<option value="onDblClick">Mouse Double Click</option>
+					<option value="onMouseDown">Mouse Button Press</option>
+					<option value="onMouseUp">Mouse Button Release</option>
+-->
+				</optgroup>
+				<optgroup label="Functions" id='ogFunctions_ModuleMaker'>
+				</optgroup>
+<!--			    </select><input type="textbox" id="sActions_ModuleMaker" maxlength="24" placeholder="Action Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z0-9_','Action Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveAction',&quot;ModuleMaker('AdjustForm',null,'idActions_ModuleMaker','sActions_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableAction',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveAction',&quot;ModuleMaker('AdjustForm',null,'idActions_ModuleMaker','sActions_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sActions_ModuleMaker','edit','idActions_ModuleMaker');" /> -->
+			    </select><input type="textbox" id="sActions_ModuleMaker" maxlength="24" placeholder="Action Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveAction','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableAction',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveAction','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sActions_ModuleMaker','edit','idActions_ModuleMaker');" />
+<!--			<li class='objActions'><label class='lblSub'>Language</label><select id="sScript_ModuleMaker" size="1" class="listbox TTListbox disabled" disabled onChange="ModuleMaker('LoadAction',null,this); ModuleMaker('LoadParameters');"> -->
+			<li class='objActions'><label class='lblSub'>Language</label><select id="sScript_ModuleMaker" size="1" class="listbox TTListbox disabled" disabled onChange="ModuleMaker('LoadAction',null,this);">
+				<option value="JS">Javascript</option>
+				<option value="PHP">PHP</option>
+			    </select><input type="button" id="objSaveCode_ModuleMaker" value="Save" class="button OTButton space disabled" disabled title="Save" onClick="ModuleMaker('SaveAction','',this);" />
+<!--			<li class='objActions'><input type="button" id="objSaveCode_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveAction',&quot;ModuleMaker('AdjustForm',null,'idActions_ModuleMaker','sActions_ModuleMaker','edited');&quot;,this);" /> -->
+<!-- UPDATED 2025/09/01
+			<li class='objActions'><label class='lblSub'>Parameters</label><input type="textbox" id="sParameters_ModuleMaker" maxlength="24" placeholder="Parameter Name" class="textbox OFTextbox disabled" disabled onFocus="document.getElementById('idParameters_ModuleMaker').selectedIndex==-1;" onBlur="Security('Validate',this,'a-zA-Z0-9_','Parameters');" />
+			<li class='objActions'><span class='lblSub'><input type="button" id="objParameterNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewParameter');" /><input type="button" id="objParameterAdd_ModuleMaker" value="+" class="button OEButton space disabled" disabled title="Add/Update" onClick="ModuleMaker('SaveParameter',null,this);" /><input type="button" id="objParameterDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableParameter',null,this);" /></span><select id="sDataType_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onFocus="document.getElementById('idParameters_ModuleMaker').selectedIndex==-1;"> -->
+<!--			<li class='objActions'><label class='lblSub'>Parameters</label><input type="textbox" id="sParameters_ModuleMaker" maxlength="24" placeholder="Parameter Name" class="textbox OFTextbox disabled" disabled onBlur="ModuleMaker('ToggleParameter'); Security('Validate',this,'a-zA-Z0-9_','Parameters');" /> -->
+			<li class='objActions'><label class='lblSub'>Parameters</label><input type="textbox" id="sParameters_ModuleMaker" maxlength="24" placeholder="Parameter Name" class="textbox OFTextbox disabled" disabled onBlur="ModuleMaker('ToggleParameter');" />
+<!--			<li class='objActions'><span class='lblSub'><input type="button" id="objParameterNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewParameter');" /><input type="button" id="objParameterAdd_ModuleMaker" value="+" class="button OEButton space disabled" disabled title="Add/Update" onClick="ModuleMaker('SaveParameter',null,this);" /><input type="button" id="objParameterDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableParameter',null,this);" /></span><select id="sDataType_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('ToggleParameter');"> -->
+			<li class='objActions'><span class='lblSub'><input type="button" id="objParameterNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewParameter');" /><input type="button" id="objParameterDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableParameter',null,this);" /><input type="button" id="objParameterAdd_ModuleMaker" value="Create" class="button OTButton space disabled" disabled title="Add/Update" onClick="ModuleMaker('SaveParameter',null,this);" /></span><select id="sDataType_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('ToggleParameter');">
+				<option value="">Select...</option>
+				<option value="b">Boolean</option>
+				<option value="e">Epoch</option>
+				<option value="E">Event</option>
+				<option value="f">Function</option>		<!-- this needs to be passed directly as a parameter value: function(){...} -->
+				<option value="n">Number</option>
+				<option value="o">Object</option>
+				<option value="O">Object by ID</option>		<!-- used to differenciate a string from an object-by-string -->
+				<option value="s">String</option>		<!-- functions as string can just use this datatype -->
+<!--
+				<option value="s">String (or Number)</option>
+				<option value="m">String or Object</option>
+-->
+			    </select>
+<!-- VER2 - add a <select> here to specify a 'parameter' (mandatory for the function call to work) or (configuration) 'setting' (e.g. Listbox's bDuplicates)  <- these are in json strings like jQuery) -->
+<!-- VER2 - make a textbox to enter all valid options (e.g. [red|green|blue]) and reduce the maxlength below back to 32 -->
+<!-- UPDATED 2025/09/01
+			<li class='objActions'><input type="textbox" id="sDefault_ModuleMaker" maxlength="48" placeholder="Default Value" class="textbox OFTextbox disabled" disabled title="The default value for the parameter; a blank value indicates no default" onFocus="document.getElementById('idParameters_ModuleMaker').selectedIndex==-1;" /> -->
+			<li class='objActions'><input type="textbox" id="sDefault_ModuleMaker" maxlength="48" placeholder="Default Value" class="textbox OFTextbox disabled" disabled title="The default value for the parameter; a blank value indicates no default" />
+<!-- VER2 - add a 'description' textbox so that the parameters can be documented automatically in the code -->
+<!-- 	- any capitalized letters surrounded by brackets are ignored (e.g. [CURRENT]) -->
+<!--	- the "''" value indicates a blank default value -->
+<!--	- no value equals a mandatory parameter value MUST be specified -->
+<!--	- accepts pipe separated list (e.g. [red|green|blue]) -->
+<!-- UPDATED 2025/09/01
+			<li class='objActions'><span class='lblSub'><input type="button" id="objParameterUp_ModuleMaker" value="&uarr;" class="button OEButton disabled" disabled title="Move Up" onClick="Listbox('MoveOption','idParameters_ModuleMaker','up'); ModuleMaker('AdjustForm',null,null,null,'API');" /><input type="button" id="objParameterDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down" onClick="Listbox('MoveOption','idParameters_ModuleMaker','down'); ModuleMaker('AdjustForm',null,null,null,'API');" /><input type="button" id="objParameterSave_ModuleMaker" value="Save" class="button OQButton space disabled" disabled title="Save Placement" onClick="ModuleMaker('SaveParameter',null,this);" /></span><select id="idParameters_ModuleMaker" size="2" class="listbox OFListbox disabled" disabled onFocus="document.getElementById('sParameters_ModuleMaker').value==''; document.getElementById('sDataType_ModuleMaker').selectedIndex==0; document.getElementById('sDefault_ModuleMaker').value=='';" onChange="ModuleMaker('LoadParameter');"></select> -->
+			<li class='objActions'><span class='lblSub'><input type="button" id="objParameterUp_ModuleMaker" value="&uarr;" class="button OEButton disabled" disabled title="Move Up" onClick="Listbox('MoveOption','idParameters_ModuleMaker','up'); ModuleMaker('AdjustForm',null,null,null,'API');" /><input type="button" id="objParameterDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down" onClick="Listbox('MoveOption','idParameters_ModuleMaker','down'); ModuleMaker('AdjustForm',null,null,null,'API');" /><input type="button" id="objParameterSave_ModuleMaker" value="Save" class="button OTButton space disabled" disabled title="Save Placement" onClick="ModuleMaker('SaveParameter',null,this);" /></span><select id="idParameters_ModuleMaker" size="2" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadParameter');"></select>
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+<!--			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions'><input type="button" id="objParameterSave_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveParameter',null,this);" />
+-->
+
+<!-- DEV NOTE: this is the ORDERED list of SAVED API calls (plus 'custom' where the user can enter their own custom code blocks); idOperations_ModuleMaker needs to be the id record of the call -->
+			<li class='objActions'><label class='lblSub'>Operations</label><select id="idModules2_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('ToggleOperation'); ModuleMaker('LoadActions2',null,'2');">
+<!-- DEV NOTE: the other options need to be the entire list of saved Modules. The above allows the user to enter a block of custom code in the order of operations -->
+				    <option value="0">Select...</option>
+				    <option value="+">Predefined</option>			<!-- the below options get populated in idActions2 now -->
+<!--				    <optgroup label="Predefined" id="ogPredefined_ModuleMaker">
+					<option value='Custom'>Custom</option>
+					<option value='Load'>Load</option>			<!- - e.g. MODULE('LoadGroup') 				DEV NOTE: these will generate .js & .php - ->
+					<option value='Save'>Save</option>			<!- - e.g. MODULE('SaveGroup') [Create/Update] - ->
+					<option value='Delete'>Delete</option>			<!- - e.g. MODULE('DeleteGroup') - ->
+					<option value='Disable'>Disable</option>		<!- - e.g. MODULE('DisableGroup') - ->
+LEFT OFF - add in a 'Save Complete', 'Delete Complete', etc that does the entire proceedure instead of just the Save SQL code
+				    </optgroup>
+-->
+<!-- LEFT OFF - add in a "Complete Load", "Complete Save", etc that does all the steps - validates, loads the user, checks permission, and performs task; the options above just perform the task (e.g. save, load, etc) -->
+				    <optgroup label="Saved" id="ogModules_ModuleMaker">
+				    </optgroup>
+				</select>
+<!--			<li class='objActions'><span class='lblSub'><input type="button" id="objOperationsNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewOperation');" /><input type="button" id="objOperationsAdd_ModuleMaker" value="+" class="button OEButton space disabled" disabled title="Add/Update" onClick="ModuleMaker('SaveOperation',null,this);" /><input type="button" id="objOperationsDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableOperation',null,this);" /></span><select id="idActions2_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled></select> -->
+			<li class='objActions'><span class='lblSub'><input type="button" id="objOperationsNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewOperation');" /><input type="button" id="objOperationsDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableOperation',null,this);" /><input type="button" id="objOperationsAdd_ModuleMaker" value="Create" class="button OTButton space disabled" disabled title="Add/Update" onClick="ModuleMaker('SaveOperation',null,this);" /></span><select id="idActions2_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled></select>
+			<li class='objActions'><select id="idInline_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled>
+				    <option value="1">Inline</option>
+				    <option value="0">Terminated</option>
+				</select>
+			<li class='objActions'><span class='lblSub'><input type="button" id="objOperationsUp_ModuleMaker" value="&uarr;" class="button OEButton disabled" disabled title="Move Up" onClick="ModuleMaker('MoveOperation',null,'up'); Listbox('MoveOption','idOperations_ModuleMaker','up');" /><input type="button" id="objOperationsDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down" onClick="ModuleMaker('MoveOperation',null,'down'); Listbox('MoveOption','idOperations_ModuleMaker','down');" /><input type="button" id="objOperationsSave_ModuleMaker" value="Save" class="button OTButton space disabled" disabled title="Save Placement" onClick="ModuleMaker('SaveOperation',null,this);" /></span><select id="idOperations_ModuleMaker" size="2" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadOperation');"></select>
+			<li class='objActions NotOnMobile'>&nbsp;
+<!--
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions'><input type="button" id="objOperationsSave_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveOperation',null,this);" />
+			<li>&nbsp;
+-->
+		</ul>
+
+		<ul class='ulCol' id='ulCode_ModuleMaker'>
+<!--			<li class='objActions'><input type="textbox" id="sAPI_ModuleMaker" maxlength="256" placeholder="API Parameters [e.g. Name as String, Zipcode as Number, ...]" class="textbox disabled" disabled onFocus="document.getElementById('sHeader_ModuleMaker').focus();" /> -->
+			<li class='objActions'><input type="textbox" id="sAPI_ModuleMaker" maxlength="256" placeholder="Javascript Event Code" class="textbox disabled" disabled />
+<!-- LEFT OFF - just rename the below to 'header' and leave the rest of the code the same; although db record needs to indicate its the header -->
+			<li class='objActions'><input type='hidden' id='idHeader_ModuleMaker' value='+' /><textarea id="sHeader_ModuleMaker" placeholder="Enter the file header for the selected configuration" maxlength="4096" class="textbox disabled" disabled></textarea>
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class='objActions NotOnMobile'>&nbsp;
+			<li class="objActions"><ul id="ulOperations_ModuleMaker"></ul>
+		</ul>
+		</form>
+	</div>
+
+
+	<div id='divTabs_ModuleMaker2' class='Body'>
+		<form id='formDesign_ModuleMaker' action=''>
+		<ul class='ulCol'>
+<!--			<li><label>Modules</label><select id="idModules3_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadTabs',null,'idTabs3_ModuleMaker','3');">	-->
+<!--			<li><label>Modules &amp; Libraries</label><select id="idModules3_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadTabs',null,'idTabs3_ModuleMaker','3');&quot;,this,3,'modules');"> -->
+			<li><label>Modules &amp; Libraries</label><select id="idModules3_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadTabs',null,'idTabs3_ModuleMaker','3');">
+				<option value="0">Select...</option>
+			    </select>
+<!--			<li><label>Tabs</label><select id="idTabs3_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadGroups',null,'idGroups3_ModuleMaker','3'); ModuleMaker('LoadLayout');">	-->
+<!--			<li><label>Tabs</label><select id="idTabs3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadGroups',null,'idGroups3_ModuleMaker','3'); ModuleMaker('LoadLayout'); ModuleMaker('RenderLayout');&quot;,this,3,'tabs');"> -->
+			<li><label>Tabs</label><select id="idTabs3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadGroups',null,'idGroups3_ModuleMaker','3');">
+				<option value="0">Select...</option>
+			    </select>
+<!--			<li class='objOrderThemes'><label>Groups</label><select id="idGroups3_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadObjects',null,'idObjects3_ModuleMaker','2'); ModuleMaker('LoadOrder'); ModuleMaker('LoadTheme',&quot;ModuleMaker('LoadStyling');&quot;); ModuleMaker('LoadStyles');">	-->
+<!--			<li class='objOrderThemes'><label>Groups</label><select id="idGroups3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadObjects',null,'idObjects3_ModuleMaker','3'); ModuleMaker('LoadOrder'); ModuleMaker('LoadTheme',function(){ModuleMaker('LoadStyling');}); ModuleMaker('LoadStyles');&quot;,this,3,'groups');"> -->
+<!--			<li class='objOrderStyles'><label>Groups</label><select id="idGroups3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadObjects',null,'idObjects2_ModuleMaker','2'); ModuleMaker('LoadObjects',null,'idObjects3_ModuleMaker','3');"> -->
+			<li class='objOrderStyles'><label>Groups</label><select id="idGroups3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadObjects',null,'idObjects3_ModuleMaker','3');">
+				<option value="0">Select...</option>
+			    </select>
+<!--			<li onClick="ModuleMaker('ToggleCategory',null,'themes');"><label class='lblParent'><img id='imgStylingToggle' src='home/${UN}/imgs/minus.png' />Fields</label><select id="idObjects2_ModuleMaker" size="1" class="listbox OFListbox objStyles disabled" disabled onChange="ModuleMaker('LoadStyles'); ModuleMaker('LoadStyling',null,this);"> -->
+<!--			<li onClick="ModuleMaker('ToggleCategory',null,'themes');"><label class='lblParent'><img id='imgStylingToggle' src='home/${UN}/imgs/minus.png' />Fields</label><select id="idObjects3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true;" onChange="ModuleMaker('LoadObject','',this,'3');"> -->
+			<li onClick="ModuleMaker('ToggleCategory',null,'themes');"><label class='lblParent'><img id='imgStylingToggle' src='home/${UN}/imgs/minus.png' />Fields</label><select id="idObjects3_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onClick="if(event.stopPropagation){event.stopPropagation();} event.cancelBubble=true;" onChange="ModuleMaker('LoadStyling'); ModuleMaker('LoadOrder');">
+				<option value="0">Select...</option>
+			    </select>
+			<li class='objStyles'><span class='lblSub'><input type="button" id="objStylingAdd_ModuleMaker" value="+" class="button OEButton disabled" disabled title="Add" onClick="ModuleMaker('AddStyling',null,this);" /><input type="button" id="objStylingDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableStyling',null,this);" /></span><select id="idStyles3_ModuleMaker" size="1" class="listbox OFListbox objStyles disabled" disabled onChange="ModuleMaker('ToggleStyling');">
+				<option value="0">Select...</option>
+<!--				<option value="+">New</option> -->
+<!--
+				<optgroup label="Application">
+				</optgroup>
+				<optgroup label="Objects">
+				</optgroup>
+				<optgroup label="Custom">
+				</optgroup>
+-->
+			    </select>
+<!-- left off - rename idStylesApplied to idStyling -->
+			<li class='objStyles'><select id="idStyling_ModuleMaker" size="2" class="listbox OFListbox objStyles disabled" disabled onChange="ModuleMaker('ToggleStyling');"></select>
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+			<li class='objStyles NotOnMobile'>&nbsp;
+<!--
+			<li onClick="ModuleMaker('ToggleCategory',null,'order');"><label class='lblParent'><img id='imgOrderToggle' src='home/${UN}/imgs/plus.png' />Order</label><select id="idObjects3_ModuleMaker" size="1" class="listbox OFListbox objOrder disabled" disabled>
+				<option value="0">Select...</option>
+			    </select>
+			<li class='objOrder'><span class='lblSub'><input type="button" id="objOrderLeft_ModuleMaker" value="&larr;" class="button OEButton disabled" disabled title="Move Left" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','left');" /><input type="button" id="objOrderRight_ModuleMaker" value="&rarr;" class="button OEButton space disabled" disabled title="Move Right" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','right');" /><input type="button" id="objOrderUp_ModuleMaker" value="&uarr;" class="button OEButton space disabled" disabled title="Move Up a Line" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','up');" /><input type="button" id="objOrderDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down a Line" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','down');" /></span><select id="nOrder_ModuleMaker" size="2" class="listbox OFListbox objOrder disabled" disabled onFocus="this.selectedIndex = -1; document.getElementById('idObjects3_ModuleMaker').focus();"></select>
+-->
+			<li onClick="ModuleMaker('ToggleCategory',null,'order');"><label class='lblParent'><img id='imgOrderToggle' src='home/${UN}/imgs/plus.png' />Placement</label><select id="nOrder_ModuleMaker" size="2" class="listbox OFListbox objOrder disabled" disabled onFocus="this.selectedIndex = -1; document.getElementById('idObjects3_ModuleMaker').focus();"></select>
+			<li class='objOrder'><span class='lblSub'><input type="button" id="objOrderLeft_ModuleMaker" value="&larr;" class="button OEButton disabled" disabled title="Move Left" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','left');" /><input type="button" id="objOrderRight_ModuleMaker" value="&rarr;" class="button OEButton space disabled" disabled title="Move Right" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','right');" /><input type="button" id="objOrderUp_ModuleMaker" value="&uarr;" class="button OEButton space disabled" disabled title="Move Up a Line" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','up');" /><input type="button" id="objOrderDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down a Line" onClick="Listbox('OrderOption','idObjects3_ModuleMaker','nOrder_ModuleMaker','down');" /></span>&nbsp;
+			<li class='objOrder'><span class='lblSub'><input type="button" id="objOrderSave_ModuleMaker" value="Save" class="button OQButton disabled" disabled title="Save" onClick="ModuleMaker('SaveOrder',null,this);" /></span>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+			<li class='objOrder NotOnMobile'>&nbsp;
+<!--			<li class='objOrder'><input type="button" id="objOrderSave_ModuleMaker" value="Save" class="button OTButton disabled" disabled title="Save" onClick="ModuleMaker('SaveOrder',null,this);" /> -->
+			<li class='objLayout'><label class='lblSub'>Modules</label><select id="idModules4_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadTabs',null,'idTabs4_ModuleMaker','4');">
+				<option value="0">Select...</option>
+			    </select>
+			<li class='objLayout'><label class='lblSub'>Tabs</label><select id="idTabs4_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadGroups',null,'idGroups4_ModuleMaker','4');">
+				<option value="0">Select...</option>
+			    </select>
+			<li class='objLayout'><label class='lblSub'>Groups</label><select id="idGroups4_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('ToggleLayout');">
+				<option value="0">Select...</option>
+			    </select>
+			<li onClick="ModuleMaker('ToggleCategory',null,'layout');"><label class='lblParent'><img id='imgLayoutToggle' src='home/${UN}/imgs/plus.png' />Layout</label><select id="idLayout_ModuleMaker" size="2" class="listbox OFListbox objLayout disabled" disabled onChange="ModuleMaker('ToggleLayout');"></select>
+			<li class='objLayout'><span class='lblSub'><input type="button" id="objGroupNew_ModuleMaker" value="*" class="button OEButton new disabled" disabled title="Create New" onClick="ModuleMaker('NewLayout');" /><input type="button" id="objGroupDel_ModuleMaker" value="-" class="button OEButton delete space disabled" disabled title="Delete" onClick="ModuleMaker('DisableLayout',null,this);" /><input type="button" id="objGroupAdd_ModuleMaker" value="+" class="button OEButton space disabled" disabled title="Add" onClick="ModuleMaker('AddLayout',null,this);" /></span>&nbsp;
+<!--			<li class='objLayout'><span class='lblSub'><input type="button" id="objGroupUp_ModuleMaker" value="&uarr;" class="button OEButton disabled" disabled title="Move Up" onClick="ModuleMaker('OrderLayout',null,this,'up');" /><input type="button" id="objGroupDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down" onClick="ModuleMaker('OrderLayout',null,this,'down');" /><input type="button" id="objGroupSave_ModuleMaker" value="Save" class="button OQButton disabled" disabled title="Save" onClick="ModuleMaker('OrderLayout',null,this);" /></span>&nbsp; -->
+			<li class='objLayout'><span class='lblSub'><input type="button" id="objGroupUp_ModuleMaker" value="&uarr;" class="button OEButton disabled" disabled title="Move Up" onClick="Listbox('MoveOption','idLayout_ModuleMaker','up');" /><input type="button" id="objGroupDown_ModuleMaker" value="&darr;" class="button OEButton space disabled" disabled title="Move Down" onClick="Listbox('MoveOption','idLayout_ModuleMaker','down');" /><input type="button" id="objGroupSave_ModuleMaker" value="Save" class="button OTButton space disabled" disabled title="Save" onClick="ModuleMaker('OrderLayout',null,this);" /></span>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+			<li class='objLayout NotOnMobile'>&nbsp;
+		</ul>
+
+		<ul class='ulCol' id='ulPreview_ModuleMaker'>
+			<li class="objLayout"><iframe id='oPreview_ModuleMaker' src="about:blank"></iframe>
+			<li class="objLayout"><textarea id="sPreview_ModuleMaker"></textarea>
+		</ul>
+		</form>
+	</div>
+
+
+	<div id='divTabs_ModuleMaker3' class='Body'>
+		<form id='formThemes_ModuleMaker' action=''>
+		<ul class='ulCol'>
+<!--			<li onClick="ModuleMaker('ToggleCategory',null,'themes');"><label class='lblParent'><img id='imgStylingToggle' src='home/${UN}/imgs/plus.png' />Themes</label><select id="idThemes_ModuleMaker" size="1" class="listbox OFListbox objThemes disabled" disabled onClick="if(document.getElementById('sThemes_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idThemes_ModuleMaker','sThemes_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadStyles');&quot;,this,'sThemes_ModuleMaker','themes');"> -->
+<!--			<li><label>Themes</label><select id="idThemes_ModuleMaker" size="1" class="listbox OFListbox" onClick="if(document.getElementById('sThemes_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idThemes_ModuleMaker','sThemes_ModuleMaker','edited');}" onChange="ModuleMaker('LoadStyles',&quot;ModuleMaker('CloneStyles',null,'idStyles_ModuleMaker','idStyles3_ModuleMaker','*',true);&quot;,this,'');"> -->
+			<li><label>Themes</label><select id="idThemes_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadStyles',null,this,'');">
+				<option value="1">Default</option>
+				<option value="+">New</option>
+<!--			    </select><input type="textbox" id="sThemes_ModuleMaker" maxlength="32" placeholder="Theme Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z0-9 _\-','Theme Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveTheme',&quot;ModuleMaker('AdjustForm',null,'idThemes_ModuleMaker','sThemes_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableTheme',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveTheme',&quot;ModuleMaker('AdjustForm',null,'idThemes_ModuleMaker','sThemes_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sThemes_ModuleMaker','edit','idThemes_ModuleMaker');" /> -->
+			    </select><input type="textbox" id="sThemes_ModuleMaker" maxlength="32" placeholder="Theme Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveTheme','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableTheme',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveTheme','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sThemes_ModuleMaker','edit','idThemes_ModuleMaker');" />
+<!--			<li><label>All Styles</label><select id="idStyles_ModuleMaker" size="2" class="listbox OFListbox" onClick="if(document.getElementById('sStyles_ModuleMaker').style.display=='block'){ModuleMaker('AdjustForm',null,'idStyles_ModuleMaker','sStyles_ModuleMaker','edited');}" onChange="ModuleMaker('AdjustForm',&quot;ModuleMaker('LoadStyle');&quot;,this,'sStyles_ModuleMaker','style');"> -->
+			<li><label>All Styles</label><select id="idStyles_ModuleMaker" size="2" class="listbox OFListbox" onChange="ModuleMaker('LoadStyle');">
+				<option value="0">Select...</option>
+				<option value="+">New</option>
+				<optgroup label="Application">
+<!-- LEFT OFF - rename 'lblSub' > 'child' -->
+					<option value='*' title="Styling for everything - be careful!">*</option>
+					<option value='html' title="Styling for the overall document">html</option>
+					<option value='body' title="Styling for the document body">body</option>
+					<option value='Dashboard' class='parent' title="Styling for the Dashboard">Dashboard</option>								<!-- LEFT OFF - was 'page' -->
+					<option value='Popup' class='lblSub' title="Styling for the popups to users">Popup</option>
+					<option value='Notice' class='lblSub' title="Styling for the notices to users">Notice</option>
+					<option value='error' class='lblSub GrandChild' title="Styling assigned to errors (e.g. when an invalid character has been entered)">error</option>
+					<option value='inform' class='lblSub GrandChild' title="Styling for popups/notifications associated with general information">inform</option>		<!-- LEFT OFF - was 'info' -->
+					<option value='failure' class='lblSub GrandChild' title="Styling for popups/notifications associated with failure">failure</option>			<!-- LEFT OFF - was 'fail' -->
+					<option value='success' class='lblSub GrandChild' title="Styling for popups/notifications associated with success">success</option>			<!-- LEFT OFF - was 'succ' -->
+					<option value='warning' class='lblSub GrandChild' title="Styling for popups/notifications associated with a warning">warning</option>			<!-- LEFT OFF - was 'warn' -->
+					<option value='Background' class='lblSub' title="Styling for the Dashboard background image">Background</option>					<!-- LEFT OFF - was 'imgPage' -->
+					<option value='Overlay' class='lblSub' title="The background screen preventing UI interaction until a popup is acknowledged">Overlay</option>
+					<option value='Matches' class='lblSub' title="Styling for the search results combobox">Matches</option>
+					<option value='Balloon' class='lblSub' title="Styling for helpful tips while navigating the UI">Balloon</option>
+					<option value='Sidebar' class='lblSub' title="Styling for a Dashboard sidebar">Sidebar</option>
+					<option value='Header' class='lblSub' title="Styling for a Dashboard header">Header</option>
+					<option value='Buttons' class='lblSub GrandChild' title="Styling for the module buttons container">Buttons</option>
+					<option value='Tabs' class='lblSub GrandChild' title="Styling for the module tabs container">Tabs</option>
+					<option value='Tabs li' class='lblSub GreatGrandChild' title="Styling for each individual tab">Individual</option>
+					<option value='Tabs li.selected' class='lblSub GreatGrandChild' title="Styling for the selected tab">Selected</option>
+					<option value='Footer' class='lblSub' title="Styling for a Dashboard footer">Footer</option>
+					<option value='Module' class='parent' title="Styling for the interface of a module">Module</option>
+					<option value='Tab' class='lblSub' title="Styling for the form of each tab within a module">Tab</option>						<!-- LEFT OFF - this is currently 'Body' with each <div> representing the tabs' interface; rename 'Body' to 'Tab' -->
+					<option value='NotesTable' class='lblSub GrandChild' title="Styling for the History tab table">Notes Table</option>
+					<option value='NotesTableColumn1' class='lblSub GreatGrandChild' title="Styling for this column of the Notes tab table">Column 1</option>
+					<option value='NotesTableColumn2' class='lblSub GreatGrandChild' title="Styling for this column of the Notes tab table">Column 2</option>
+					<option value='NotesTableColumn3' class='lblSub GreatGrandChild' title="Styling for this column of the Notes tab table">Column 3</option>
+					<option value='HistoryTable' class='lblSub GrandChild' title="Styling for the History tab table">History Table</option>
+					<option value='HistoryTableColumn1' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 1</option>
+					<option value='HistoryTableColumn2' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 2</option>
+					<option value='HistoryTableColumn3' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 3</option>
+					<option value='HistoryTableColumn4' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 4</option>
+					<option value='HistoryTableColumn5' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 5</option>
+					<option value='HistoryTableColumn6' class='lblSub GreatGrandChild' title="Styling for this column of the History tab table">Column 6</option>
+					<option value='Group' class='lblSub' title="Styling for each group of fields within a tab">Group</option>						<!-- DEV NOTE: this is for the <form> element -->
+					<option value='Group ul' class='lblSub GrandChild' title="Styling for the object list within a group">List</option>
+					<option value='Group ul li' class='lblSub GrandChild' title="Styling for the individual lines within the object list">Line</option>
+					<option value='a' title="Styling for anchors">a</option>												<!-- LEFT OFF - figure out the events: , a:link, a:visited, a:active; a:hover -->
+					<option value='h1' title="Styling for primary headings">h1</option>
+					<option value='h2' title="Styling for secondary headings">h2</option>
+					<option value='h3' title="Styling for tertiary headings">h3</option>
+					<option value='ul' class='parent' title="Styling for object layout and unordered text lists">ul</option>
+					<option value='li' class='lblSub' title="Styling for the individual items within the layout/list">li</option>
+<!-- REMOVED 2025/06/18			<option value='li.parent' class='lblSub'>li.parent</option>		this is in favor of the 'indent', 'parent', and 'child' below
+					<option value='li.child' class='lblSub'>li.child</option> -->
+					<option value='optgroup' class='parent' title="Styling for groups within combo/listboxes">optgroup</option>
+					<option value='option' class='lblSub' title="Styling for options within (optgroups and) combo/listboxes">option</option>
+<!-- LEFT OFF - remove the below formatting and make it just another module (shows up only if configured In AppSettings)
+					<option value='social' title="Styling for the social interface">social</option>				 refers to the social <iframe> -->
+				</optgroup>
+				<optgroup label="Objects">
+<!-- LEFT OFF - add in other common assignments such as 'center'? or leave a custom classes? -->
+					<option value='hidden' class='parent' title="For individual fields that need to (initially) be hidden">hidden</option>
+					<option value='hiddenLine' class='lblSub' title="For a line of fields that need to (initially) be hidden">line</option>
+					<option value='disabled' title="Indicates the field needs to (initially) be disabled">disabled</option>
+					<option value='encrypted' title="Indicates the field is encrypted in the database; Unassignable">encrypted</option>
+					<option value='searchable' title="Indicates the field is searchable in the database">searchable</option>
+					<option value='space' title="Apply to fields on a single line that need spaces between them">space</option>
+<!-- REMOVED 2025/06/20			<option value='div'>div</option>				<!-- contains the "labels"/buttons of line item objects -->
+					<option value='labels' class='parent' title="Styling for field labels; When assigned to objects, they will reside here">labels</option>		<!-- DEV NOTE: list includes: checkbox, image, button, listbox, infobox, textbox -->
+					<option value='indent' class='lblSub' title="For objects that need indention">indent</option>
+					<option value='parent' class='lblSub' title="For parental items in a layout/list">parent</option>
+					<option value='child' class='lblSub' title="For children of parents in a layout/list">child</option>
+					<option value='separate' class='lblSub' title="Separates field labels and objects to their own lines">separate</option>				<!-- DEV NOTE: separates the label on a different line from the object itself (e.g. security questions) -->
+					<option value='checkbox' class='parent' title="Renders the field as a checkbox">checkbox</option>
+					<option value='checkboxLabel' class='lblSub' title="Styling for the labels of checkboxes; Unassignable">label</option>
+					<option value='radio' class='parent' title="Renders the field as a radio button">radio</option>
+					<option value='radioLabel' class='lblSub' title="Styling for the labels of radio buttons; Unassignable">label</option>
+<!-- LEFT OFF - add in the gallery js/php libraries -->
+					<option value='image' class='parent' title="Renders the object as an image">image</option>
+					<option value='imageLabel' class='lblSub' title="Styling for the labels of images; Unassignable">label</option>
+<!-- VER2 - implement video -->
+					<option value='video' class='parent' title="Renders the object as a video">video</option>
+					<option value='videoLabel' class='lblSub' title="Styling for the labels of videos; Unassignable">label</option>
+					<option value='button' class='parent' title="Renders the object as a button">button</option>
+					<option value='button18' class='lblSub' title="Sets the width of the button">1/8 width</option>
+					<option value='button14' class='lblSub' title="Sets the width of the button">1/4 width</option>
+					<option value='button13' class='lblSub' title="Sets the width of the button">1/3 width</option>
+					<option value='button12' class='lblSub' title="Sets the width of the button">1/2 width</option>
+					<option value='button23' class='lblSub' title="Sets the width of the button">2/3 width</option>
+					<option value='button34' class='lblSub' title="Sets the width of the button">3/4 width</option>
+					<option value='button100' class='lblSub' title="Sets the width of the button">100% width</option>
+					<option value='HeaderButton' class='lblSub' title="Renders the button in the module header">in Header</option>
+<!-- REMOVED 2025/09/01			<option value='buttonlabels' class='lblSub'>in labels</option>			 puts the button in the labels; DEPRECATED in favor of 'labels' above -->
+					<option value='combobox' title="Renders the field as a multi-line combobox">combobox</option>
+					<option value='listbox' class='parent' title="Renders the field as a single-line listbox">listbox</option>
+					<option value='listbox14' class='lblSub' title="Sets the width of the listbox">1/4 width</option>
+					<option value='listbox13' class='lblSub' title="Sets the width of the listbox">1/3 width</option>
+					<option value='listbox12' class='lblSub' title="Sets the width of the listbox">1/2 width</option>
+					<option value='listbox23' class='lblSub' title="Sets the width of the listbox">2/3 width</option>
+					<option value='listbox34' class='lblSub' title="Sets the width of the listbox">3/4 width</option>
+					<option value='listbox100' class='lblSub' title="Sets the width of the listbox">100% width</option>
+<!-- REMOVED 2025/06/18			<option value='option.parent' class='lblSub'>option.parent</option>	these can't be assigned to individual options - yet
+					<option value='option.child' class='lblSub'>option.child</option> -->
+					<option value='password' class='parent' title="Renders the field as a password">password</option>
+					<option value='passwordToggle' class='lblSub' title="Renders the object as a password/text toggle">toggle</option>
+					<option value='infobox' class='parent' title="Renders the field as a read-only textbox">infobox</option>					<!-- DEV NOTE: this is just a <span> instead of <textbox> -->
+					<option value='infobox14' class='lblSub' title="Sets the width of the textbox">1/4 width</option>
+					<option value='infobox13' class='lblSub' title="Sets the width of the textbox">1/3 width</option>
+					<option value='infobox12' class='lblSub' title="Sets the width of the textbox">1/2 width</option>
+					<option value='infobox23' class='lblSub' title="Sets the width of the textbox">2/3 width</option>
+					<option value='infobox34' class='lblSub' title="Sets the width of the textbox">3/4 width</option>
+					<option value='infobox100' class='lblSub' title="Sets the width of the textbox">100% width</option>
+					<option value='textbox' class='parent' title="Renders the field as a single-line textbox">textbox</option>
+					<option value='textbox14' class='lblSub' title="Sets the width of the textbox">1/4 width</option>
+					<option value='textbox13' class='lblSub' title="Sets the width of the textbox">1/3 width</option>
+					<option value='textbox12' class='lblSub' title="Sets the width of the textbox">1/2 width</option>
+					<option value='textbox23' class='lblSub' title="Sets the width of the textbox">2/3 width</option>
+					<option value='textbox34' class='lblSub' title="Sets the width of the textbox">3/4 width</option>
+					<option value='textbox100' class='lblSub' title="Sets the width of the textbox">100% width</option>
+					<option value='textarea' title="Renders the field as a multi-line textbox">textarea</option>
+					<option value='table' title="Renders the field as a table">table</option>
+<!-- REMOVED 2025/08/06			<option value=''>OBJECT SPECIFIC</option>			THIS IS NOW ENTERED A DIFFERENT WAY (be selecting an object on the 'Theme' tab) -->
+				</optgroup>
+				<optgroup label="Custom" id='ogCustom_ModuleMaker'>
+				</optgroup>
+<!--			    </select><input type="textbox" id="sStyles_ModuleMaker" maxlength="24" placeholder="Style Name" class="textbox TQTextbox toggleText" onBlur="Security('Validate',this,'a-zA-Z0-9','Style Name');" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveStyle',&quot;ModuleMaker('AdjustForm',null,'idStyles_ModuleMaker','sStyles_ModuleMaker','edited');&quot;,this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableStyle',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveStyle',&quot;ModuleMaker('AdjustForm',null,'idStyles_ModuleMaker','sStyles_ModuleMaker','edited');&quot;,this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sStyles_ModuleMaker','edit','idStyles_ModuleMaker');" /> -->
+			    </select><input type="textbox" id="sStyles_ModuleMaker" maxlength="24" placeholder="Style Name" class="textbox TQTextbox toggleText" onKeyPress="if(event.keyCode==13){ModuleMaker('SaveStyle','',this);}" /><img class='delete' src='home/${UN}/imgs/delete.png' title="Delete" onClick="ModuleMaker('DisableStyle',null,this);" /><img class='save' src='home/${UN}/imgs/check.png' title="Save" onClick="ModuleMaker('SaveStyle','',this);" /><img class='edit' src='home/${UN}/imgs/settings.png' title="Edit" onClick="ModuleMaker('AdjustForm',null,this,'sStyles_ModuleMaker','edit','idStyles_ModuleMaker');" />
+<!--			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp; -->
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li class='NotOnMobile'>&nbsp;
+			<li><label>Object Specific</label>&nbsp;
+			<li><label class='lblSub'>Modules</label><select id="idModules5_ModuleMaker" size="1" class="listbox OFListbox" onChange="ModuleMaker('LoadTabs',null,'idTabs5_ModuleMaker','5');">
+				<option value="0">Select...</option>
+			    </select>
+			<li><label class='lblSub'>Tabs</label><select id="idTabs5_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadGroups',null,'idGroups5_ModuleMaker','5');">
+				<option value="0">Select...</option>
+			    </select>
+			<li><label class='lblSub'>Groups</label><select id="idGroups5_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('LoadObjects',null,'idObjects5_ModuleMaker','5');">
+				<option value="0">Select...</option>
+			    </select>
+			<li><label class='lblSub'>Fields</label><select id="idObjects5_ModuleMaker" size="1" class="listbox OFListbox disabled" disabled onChange="ModuleMaker('SpecificStyle');">
+				<option value="0">Select...</option>
+			    </select>
+			<li><input type="button" id="objStylesSave_ModuleMaker" value="Save" class="button OTButton" title="Save" onClick="ModuleMaker('SaveStyle',null,this);" />
+<!-- VER2 - add in a section to upload the graphics for the selected theme; also a textarea to enter the Application.html code (since all other .html/.css will be generated with each module); maybe have the ability to enter code for specific tabs of modules that can't be uniformily done (e.g. History or # tabs) -->
+<!-- 		have the collapsible sections be called "Icons" and "HTML" -->
+		</ul>
+
+		<ul class='ulCol' id='ulCSS_ModuleMaker'>
+			<li><textarea id="sCSS_ModuleMaker" placeholder="Enter the code for the selected style" maxlength="3000" class="textbox" ></textarea>
+<!-- DEBUG
+<textarea id='debug' style='width: 300px; height: 300px; margin-top: 300px;'></textarea> -->
+		</ul>
+		</form>
+	</div>
+
+
+	<div id='divTabs_ModuleMaker4' class='Body'>
+		<form id='formRestore_ModuleMaker' action=''>
+		<ul class='ulCol'>
+			<li><label>Deleted Items</label><select id="oRestoreList_ModuleMaker" size="2" class="listbox">
+				<optgroup label="Modules"></optgroup>
+				<optgroup label="Tabs"></optgroup>
+				<optgroup label="Groups"></optgroup>
+				<optgroup label="Fields"></optgroup>
+				<optgroup label="Languages"></optgroup>
+				<optgroup label="Actions"></optgroup>
+				<optgroup label="Parameters"></optgroup>
+				<optgroup label="Operations"></optgroup>
+				<optgroup label="Styling"></optgroup>
+				<optgroup label="Layout"></optgroup>
+				<optgroup label="Themes"></optgroup>
+				<optgroup label="Styles"></optgroup>
+			    </select>
+			<li><span><input type="button" id="objRestore_ModuleMaker" value="Restore" class="button OTButton" title="Restore Deleted Items" onClick="ModuleMaker('ItemRestore');" /></span>&nbsp;
+		</ul>
+		</form>
+	</div>
+
+<!--
+	<div id='divTabs_ModuleMaker4' class='Body'>
+
+		<div id='divData_ModuleMaker'>
+			<ul class='ulColData'>
+<! -- LEFT OFF - use this to store any images used by the module - ->
+				<li class='right'><input type='button' id='btnCustomFileAdd_ModuleMaker' value='Add New Entry' class='button' title="Add a new file upload entry below" onClick="addDataFields('divTabs_ModuleMaker4')" />
+				<li class='liDataTemplate hide'><span><input type='textbox' id='sCustomFileTitle_ModuleMaker' class='OFTextbox desc' maxlength='48' placeholder='File Title' onBlur="Security('Validate',this,'a-zA-Z0-9 _\.@\-','File Title');" /></span><select id="sCustomFilename_ModuleMaker" size="1" class="listbox OFListbox"></select><input type='button' id='btnCustomFileUpdate_ModuleMaker' value='Update' class='button OTButton space' title="Save this associated file for the customer account" onClick="updateDataFields('req','divTabs_ModuleMaker4','Inventory',3,intIndex,document.getElementById('sCustomFileTitle_ModuleMaker').value,document.getElementById('sCustomFilename_ModuleMaker').options[document.getElementById('sCustomFilename_ModuleMaker').selectedIndex].value,document.getElementById('sPSList_ModuleMaker').options[document.getElementById('sPSList_ModuleMaker').selectedIndex].value,0);" /><input type='button' id='btnCustomFileDel_ModuleMaker' value='-' class='button OEButton space' title="Delete this associated file from the customer account" onClick="delDataFields('divTabs_ModuleMaker4','Inventory',3,intIndex)" /><input type='button' id='btnCustomFileEncrypt_ModuleMaker' value='E' class='button OEButton space disabled' disabled title="Encrypt this associated file" />
+				<li><label>Product Picture</label><select id="sProductPicture_ModuleMaker" size="1" class="listbox OFListbox"></select><input type='button' id='btnProductPicture_ModuleMaker' value='Update' class='button OTButton space' title="Save this associated file for the customer account" onClick="updateDataFields('req','divTabs_ModuleMaker4','Inventory',3,'','Product Picture',document.getElementById('sProductPicture_ModuleMaker').options[document.getElementById('sProductPicture_ModuleMaker').selectedIndex].value,document.getElementById('sPSList_ModuleMaker').options[document.getElementById('sPSList_ModuleMaker').selectedIndex].value,0);" /><input type='button' id='' value='-' class='button OEButton space disabled' disabled title="Delete this associated file from the customer account" /><input type='button' id='' value='E' class='button OEButton space disabled' disabled title="Encrypt this associated file" />
+			</ul>
+		</div>
+	</div>
+
+
+	<div id='divTabs_ModuleMaker5' class='Body'>			<! -- http://www.imaputz.com/cssStuff/bigFourVersion.html - ->
+		<form id='formHistory_ModuleMaker' action=''>
+<! -- LEFT OFF - use this to create automated patch creation
+	for example, if we update the name of a table (SystemConfiguration > Application), the change can be recorded in here and a patch can be generated for the setup.php files for each module
+ - ->
+		<table class='tblHistory'>
+			<tr>
+				<td><input type="button" id="btnHistoryClear_ModuleMaker" value="*" class="button OEButton disabled" title="New" disabled onClick="clearHistory_ModuleMaker();" /><input type="button" id="btnHistoryAdd_ModuleMaker" value="+" class="button OEButton space disabled" title="Add" disabled onClick="newHistory_ModuleMaker('req');" /><input type="button" id="btnHistoryDel_ModuleMaker" value="-" class="button OEButton space disabled" title="Delete" disabled onClick="delHistory_ModuleMaker('req',document.getElementById('hidHistoryID_ModuleMaker').value);" /><input type="button" id="btnHistoryUpdate_ModuleMaker" value="Update" class="button OTButton space disabled" title="Save" disabled onClick="updateHistory_ModuleMaker('req',document.getElementById('hidHistoryID_ModuleMaker').value);" /><input type="hidden" id="hidHistoryID_ModuleMaker" value='0' /></td>
+				<td class='right'><input type="textbox" id="eHistoryDate_ModuleMaker" placeholder="Date" maxlength="10" class="textbox date disabled" disabled onClick="showCalendar('eHistoryDate_ModuleMaker',event,1);" title="The date when the history detail took place." /></td>
+				<td><input type="textbox" id="nHistoryQTY_ModuleMaker" placeholder="QTY" maxlength="6" class="textbox center disabled" disabled title="The quantity associated with this history detail." onBlur="Security('Validate',this,'0-9\.','History Quantity');" /></td>
+				<td><select id="sHistoryAction_ModuleMaker" size="1" class="listbox disabled" disabled onChange="adjTagPlaceholder_ModuleMaker(0);">
+					<option value="purchased">Purchased</option>		<! -- the actual purchase of the item - ->
+					<option value="installed">Installed</option>
+					<option value="leased">Leased</option>
+					<option value="prepped">Prepped</option>		<! -- maybe for use in resturante environment - ->
+					<option value="queue">Queue</option>			<! -- general purpose - ->
+					<option value="returned">Returned</option>		<! -- associated with 'installed' and 'leased' - ->
+					<option value="sold">Sold</option>
+					<option value="stocked">Stocked</option>		<! -- loosely associated with 'shipping' items INTO our inventory - ->
+					<option value="destocked">Destocked</option>		<! -- loosely associated with 'shipping' items OUR OF (sold) our inventory - ->
+					<option value="restocked">Restocked</option>		<! -- loosely associated with 'shipping' items INTO our inventory - ->
+					<option value="inspectQueue">Inspection (queue)</option>
+					<option value="inspectInit">Inspection (initial)</option>
+					<option value="inspectPass">Inspection (pass)</option>
+					<option value="inspectFail">Inspection (fail)</option>
+					<option value="inspectQA">Inspection (QA)</option>	<! -- quality assurance - ->
+					<option value="lostReq">Lost (request)</option>
+					<option value="lostApp">Lost (approval)</option>
+					<option value="lostDen">Lost (denial)</option>
+					<option value="repairQueue">Repair (queue)</option>
+					<option value="repairStart">Repair (started)</option>
+					<option value="repairHalt">Repair (halted)</option>
+					<option value="repairEnd">Repair (completed)</option>
+					<option value="repairNo">Repair (unrepairable)</option>
+					<option value="rmaReq">RMA (request)</option>
+					<option value="rmaApp">RMA (approval)</option>
+					<option value="rmaDen">RMA (denial)</option>
+					<option value="rmaRep">RMA (replacement)</option>	<! -- the item that replaced the RMA'ed item - ->
+					<option value="shipQueue">Shipping (queue)</option>	<! -- in the processing queue to be shipping - packing, obtaining tracking number, etc - ->
+					<option value="shipError">Shipping (error)</option>
+					<option value="shipSent">Shipping (sent)</option>
+					<option value="shipping">Shipping (transit)</option>
+					<option value="shipRecv">Shipping (received)</option>
+					<option value="surplusQueue">Surplus (queue)</option>
+					<option value="surplusReq">Surplus (request)</option>
+					<option value="surplusApp">Surplus (approval)</option>
+					<option value="surplusDen">Surplus (denial)</option>
+					<option value="other">Other</option>
+				     </select>
+				</td>
+				<td><input type="textbox" id="sHistoryTag_ModuleMaker" placeholder="Invoice/Receipt No" maxlength="64" class="textbox disabled" disabled title="The vendors invoice or receipt number for the purchase." onBlur="Security('Validate',this,'!=<>;','History Detail Tag');" /></td>
+				<td><input type="textbox" id='sHistorySerial_ModuleMaker' placeholder="Serial No" maxlength="48" class='textbox disabled' disabled onBlur="Security('Validate',this,'a-zA-Z0-9\-','History Detail Serial Number');" /><input type="button" id="btnHistorySerialAdd_ModuleMaker" value="+" class="button OEButton space disabled" disabled title="Add" onClick="newSerial_ModuleMaker();" /><input type="button" id="btnHistorySerialDel_ModuleMaker" value="-" class="button OEButton space disabled" disabled title="Delete" onClick="delSerial_ModuleMaker();" /></td>
+			</tr>
+			<tr>
+				<td class='tdLast left' colspan='5'><textarea id="sHistoryNote_ModuleMaker" maxlength='3072' class="textbox disabled" disabled onBlur="Security('Validate',this,'!=<>;','History Detail Note');"></textarea></td>
+				<td class='tdLast'><select id='nHistorySerialList_ModuleMaker' size='2' multiple class='combobox disabled' disabled></select></td>
+			</tr>
+			<tr><th class='thCreator_ModuleMaker'>Creator</th><th class='thDate'>Date</th><th class='thQTY_ModuleMaker'>QTY</th><th class='thAction_ModuleMaker'>Action</th><th class='thTag_ModuleMaker'>Tag</th><th class='thSerial_ModuleMaker'>Serial No</th></tr>
+			<tr><td class='tdFilter center'><select id='sFilterHistoryCreator_ModuleMaker' size='1' class='listbox searchable disabled' disabled onChange="filterHistoryRecords_ModuleMaker('req');" title="Filter the search results by employee"><option value=''>_ALL_</option></select></td><td class='tdFilter'><input type='radio' name='bFilterHistoryDate_ModuleMaker' id='bFilterHistoryDateBefore_ModuleMaker' value='before' class='radFilterDate radFilterDateBefore' disabled checked onClick="filterHistoryRecords_ModuleMaker('req');" title="Filters the results to all matches before the entered date" /><input type='radio' name='bFilterHistoryDate_ModuleMaker' id='bFilterHistoryDateAfter_ModuleMaker' value='after' class='radFilterDate radFilterDateAfter' disabled onClick="filterHistoryRecords_ModuleMaker('req');" title="Filters the results to all matches after the entered date" /><input type='textbox' id='sFilterHistoryDate_ModuleMaker' maxlength='10' class='textbox date searchable disabled' disabled onClick="showCalendar('sFilterHistoryDate_ModuleMaker',event,1,&quot;filterHistoryRecords_ModuleMaker('req');&quot;);" title="Enter a date in which to filer the list" /></td><td class='tdFilter'><input id='sFilterHistoryQTY_ModuleMaker' type='textbox' maxlength="6" class='textbox disabled' disabled onBlur="Security('Validate',this,'0-9\.','History Filter Quantity');" /></td><td class='tdFilter'><select id='sFilterHistoryAction_ModuleMaker' size='1' class='listbox searchable disabled' disabled onChange="adjTagPlaceholder_ModuleMaker(1); filterHistoryRecords_ModuleMaker('req');" title="Filter the search results by action" ><option value=''>_ALL_</option></select></td><td class='tdFilter'><input type='textbox' id='sFilterHistoryTag_ModuleMaker' maxlength='32' class='textbox searchable disabled' disabled onKeyUp="if(event.keyCode==13){filterHistoryRecords_ModuleMaker('req');}" title="Enter the filter value of the tag that corresponds to the selected 'Action' (blank disables)." /></td><td class='tdFilter center'><input type='textbox' id='sFilterHistorySerial_ModuleMaker' maxlength='48' class='textbox searchable disabled' disabled onKeyUp="if(event.keyCode==13){filterHistoryRecords_ModuleMaker('req');}" title="Enter the full or partial serial number in which to filter the list (blank disables)." onBlur="Security('Validate',this,'a-zA-Z0-9\-','History Filter Serial Number');" /></td></tr>
+		</table>
+		</form>
+
+		<div id='divHistory_ModuleMaker' class='divHistory'>
+			<table id='tblHistory_ModuleMaker' class='tblHistory'></table>
+		</div>
+	</div>
+-->
+
